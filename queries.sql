@@ -24,10 +24,9 @@ WHERE id = 1;
 
 SELECT *
 FROM users
-WHERE NOT EXISTS (
-    SELECT 1
+WHERE  id NOT IN (
+    SELECT user_id
     FROM tasks
-    WHERE tasks.user_id = users.id
 );
 
 
@@ -71,7 +70,7 @@ GROUP BY status_id;
 SELECT tasks.title, tasks.description, users.email
 FROM tasks
 INNER JOIN users ON tasks.user_id = users.id
-WHERE users.email LIKE '%@%';
+WHERE users.email LIKE '%@example.com';
 
 
 SELECT *

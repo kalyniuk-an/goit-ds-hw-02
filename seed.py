@@ -21,6 +21,10 @@ def seed():
         cursor.execute("DELETE FROM users")
         cursor.execute("DELETE FROM status")
 
+        # Скидаємо лічильники автоінкременту
+        cursor.execute(
+            "DELETE FROM sqlite_sequence WHERE name IN ('users', 'status', 'tasks')")
+
         # Створюємо статуси
         statuses = ["new", "in progress", "completed"]
 
@@ -61,11 +65,18 @@ def seed():
 
             tasks.append((title, description, status_id, user_id))
 
+        for _ in range(3):
+            title = fake.sentence(nb_words=5)
+            status_id = choice(status_ids)
+            user_id = choice(user_ids)
+
+            tasks.append((title, None, status_id, user_id))
+
         cursor.executemany(
             """
-            INSERT INTO tasks (title, description, status_id, user_id)
-            VALUES (?, ?, ?, ?)
-            """,
+                INSERT INTO tasks (title, description, status_id, user_id)
+                VALUES (?, ?, ?, ?)
+                """,
             tasks
         )
 
